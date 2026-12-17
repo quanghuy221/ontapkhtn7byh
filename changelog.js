@@ -38,13 +38,14 @@ window.KHTN_CHANGELOG = {
       date: "17/12/2026",
       time: "19:35",
       tag: "Mới",
-      title: "Sắp xếp lại bố cục siêu dễ nhìn · Hoàn thiện 3D 20 Nguyên tố & Chế độ học từ Dễ → Nâng cao",
+      title: "Sắp xếp lại bố cục dễ nhìn · Hoàn thiện 3D 20 Nguyên tố & Chế độ học từ Dễ → Nâng cao",
       highlights: [
         "<strong>Bố cục mới thoáng &amp; dễ chọn:</strong> Nút chọn chế độ rõ nét, thanh Lộ trình nhanh 4 cấp độ ngay đầu trang, tăng độ tương phản và cỡ chữ linh hoạt (Vừa / Lớn).",
         "<strong>Nguyên tử 3D Xoay 360° đủ 20 nguyên tố (H → Potassium K → Ca):</strong> Kéo/vuốt xoay tự do 360° mọi hướng, đổi kiểu quỹ đạo <em>3D Đan xen</em> ↔ <em>Đồng phẳng dễ đếm lớp</em>, bấm từng lớp vỏ để tô sáng electron, chuyển đổi giữa Danh sách 1→20 và Bảng tuần hoàn.",
         "<strong>Đầy đủ lộ trình Dễ nhớ → Nâng cao:</strong> Cấp 1 (Mẹo 30s, Lý thuyết Bài 3–13, Flashcard 3D có Tự trình chiếu) → Cấp 2 (Săn 20 Nguyên tố, 12 Điền khuyết, 4 bộ Ghép thẻ, Đua 60s lưu kỷ lục) → Cấp 3 (40 Trắc nghiệm, 4 Đúng/Sai 16 ý, Đề Tổng hợp 15 phút) → Cấp 4 (16 Tự luận có đồ thị SVG, 3 Phòng Lab, Trình sinh bài Toán vô hạn 4 dạng).",
         "<strong>Tự tối ưu 100% mọi máy &amp; mọi màn hình:</strong> Tự nhận diện cấu hình máy + theo dõi FPS thực tế để điều chỉnh độ mượt, tự ngắt vòng lặp nền khi không xem Lab/3D, responsive từ điện thoại nhỏ đến màn hình rộng.",
-        "<strong>Hộp thoại Nhật kí thay đổi (Changelog):</strong> Tự động hiển thị mỗi lần vào web, đọc trực tiếp từ <code>changelog.js</code>."
+        "<strong>Hộp thoại Nhật kí thay đổi (Changelog):</strong> Tự động hiển thị mỗi lần vào web, đọc trực tiếp từ <code>changelog.js</code>.",
+         "<strong>Vẫn có thể còn bug (lỗi)!</strong> BETA"
       ]
       ]
     },
