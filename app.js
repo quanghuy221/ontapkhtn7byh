@@ -2686,6 +2686,41 @@
   });
 
   applyPerfMode(perfState.mode, false);
+     /* ===== NÚT HIỆU NĂNG TRÊN ĐIỆN THOẠI (chỉ hiện khi màn ≤ 900px) ===== */
+  (function initMobilePerf() {
+    if (!window.matchMedia("(max-width: 900px)").matches) return;
+
+    const fab = document.createElement("button");
+    fab.type = "button";
+    fab.id = "mobile-perf-fab";
+    fab.textContent = "⚙️ Hiệu năng";
+    fab.style.cssText = "position:fixed;right:12px;bottom:78px;z-index:9999;padding:8px 12px;border-radius:999px;background:#2563EB;color:#fff;font-weight:700;font-size:0.78rem;border:0;box-shadow:0 6px 18px rgba(0,0,0,0.25);cursor:pointer;";
+    document.body.appendChild(fab);
+
+    const pop = document.createElement("div");
+    pop.id = "mobile-perf-pop";
+    pop.style.cssText = "position:fixed;right:12px;bottom:126px;z-index:9999;background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:10px;box-shadow:0 10px 28px rgba(0,0,0,0.15);display:none;min-width:210px;";
+    pop.innerHTML =
+      '<div style="font-size:0.8rem;font-weight:700;margin-bottom:6px;color:#0F172A;">Chế độ hiệu năng</div>' +
+      '<select id="mobile-perf-select" style="width:100%;padding:6px 8px;border:1px solid #CBD5E1;border-radius:8px;font-size:0.85rem;">' +
+        '<option value="auto">Tự động</option>' +
+        '<option value="lite">Máy yếu / Tiết kiệm</option>' +
+        '<option value="smooth">Đồ họa mượt tối đa</option>' +
+      '</select>';
+    document.body.appendChild(pop);
+
+    const sel = pop.querySelector("#mobile-perf-select");
+    if (typeof perfState !== "undefined") sel.value = perfState.mode;
+
+    fab.addEventListener("click", () => {
+      pop.style.display = (pop.style.display === "none" || !pop.style.display) ? "block" : "none";
+    });
+
+    sel.addEventListener("change", (e) => {
+      applyPerfMode(e.target.value, false);
+      if (perfSelect) perfSelect.value = e.target.value;
+    });
+  })();
   updateCountdown();
   selectAtom3D(19); // Mở sẵn Potassium (K, Z=19)
   rebuildFcDeck();
