@@ -66,11 +66,10 @@ window.KHTN_CHANGELOG = {
       date: "17/12/2026",
       time: "18:45",
       tag: "Mới",
-      title: "Ra mắt hệ thống ôn tập KHTN 7 chuẩn 100% đề cương PDF (Bài 3 – Bài 13)",
+      title: "Ra mắt hệ thống ôn tập KHTN 7",
       highlights: [
-        "Số hóa trọn vẹn 10 trang tài liệu PDF: 20 nguyên tố hóa học, Lý thuyết Bài 3–13, 40 câu Trắc nghiệm, 4 câu Đúng–Sai (16 ý) và 16 bài Tự luận (4 dạng).",
-        "Xây dựng cổng đăng nhập tự động chuẩn hóa Họ tên, Lớp, Trường tiếng Việt và lưu tiến độ vĩnh viễn trên <code>localStorage</code>.",
-        "Chuẩn hóa khoa học 2 lỗi đánh máy trong PDF gốc (tốc độ truyền âm <code>v<sub>khí</sub> &lt; v<sub>lỏng</sub> &lt; v<sub>rắn</sub></code> và đánh số ý b trang 7)."
+        
+        "Xây dựng cổng đăng nhập tự động chuẩn hóa Họ tên, Lớp, Trường tiếng Việt và lưu tiến độ vĩnh viễn trên <code>localStorage</code>."
       ]
     }
   ]
