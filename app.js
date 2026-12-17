@@ -2686,36 +2686,68 @@
   });
 
   applyPerfMode(perfState.mode, false);
-     /* ===== NÚT HIỆU NĂNG TRÊN ĐIỆN THOẠI (chỉ hiện khi màn ≤ 900px) ===== */
-  (function initMobilePerf() {
-    if (!window.matchMedia("(max-width: 900px)").matches) return;
+     /* ===== Ô CHỌN HIỆU NĂNG TRONG THANH CẤP ĐỘ (mobile) — đã làm đẹp ===== */
+  (function initMobilePerfInline() {
+    if (window.innerWidth > 900) return;
+    const pill = document.querySelector(".ql-pill");
+    if (!pill || !pill.parentElement) return;
+    if (document.getElementById("mobile-perf-inline")) return;
 
-    const fab = document.createElement("button");
-    fab.type = "button";
-    fab.id = "mobile-perf-fab";
-    fab.textContent = "⚙️ Hiệu năng";
-    fab.style.cssText = "position:fixed;right:12px;bottom:78px;z-index:9999;padding:8px 12px;border-radius:999px;background:#2563EB;color:#fff;font-weight:700;font-size:0.78rem;border:0;box-shadow:0 6px 18px rgba(0,0,0,0.25);cursor:pointer;";
-    document.body.appendChild(fab);
+    pill.parentElement.style.flexWrap = "wrap";
 
-    const pop = document.createElement("div");
-    pop.id = "mobile-perf-pop";
-    pop.style.cssText = "position:fixed;right:12px;bottom:126px;z-index:9999;background:#fff;border:1px solid #E2E8F0;border-radius:12px;padding:10px;box-shadow:0 10px 28px rgba(0,0,0,0.15);display:none;min-width:210px;";
-    pop.innerHTML =
-      '<div style="font-size:0.8rem;font-weight:700;margin-bottom:6px;color:#0F172A;">Chế độ hiệu năng</div>' +
-      '<select id="mobile-perf-select" style="width:100%;padding:6px 8px;border:1px solid #CBD5E1;border-radius:8px;font-size:0.85rem;">' +
-        '<option value="auto">Tự động</option>' +
-        '<option value="lite">Máy yếu / Tiết kiệm</option>' +
-        '<option value="smooth">Đồ họa mượt tối đa</option>' +
-      '</select>';
-    document.body.appendChild(pop);
+    const wrap = document.createElement("span");
+    wrap.id = "mobile-perf-inline";
+    wrap.style.cssText =
+      "position:relative;display:inline-flex;align-items:center;margin:3px 4px;";
 
-    const sel = pop.querySelector("#mobile-perf-select");
+    wrap.innerHTML =
+      '<select id="mobile-perf-select" aria-label="Chế độ hiệu năng" style="' +
+        'appearance:none;-webkit-appearance:none;-moz-appearance:none;' +
+        'padding:6px 28px 6px 11px;' +
+        'border:1.5px solid #CBD5E1;' +
+        'border-radius:999px;' +
+        'background:#FFFFFF;' +
+        'color:#0F172A;' +
+        'font-family:inherit;' +
+        'font-size:0.74rem;' +
+        'font-weight:700;' +
+        'line-height:1;' +
+        'cursor:pointer;' +
+        'outline:none;' +
+        'box-shadow:0 1px 3px rgba(15,23,42,0.06);' +
+        'transition:border-color .15s ease, box-shadow .15s ease, background .15s ease;' +
+      '">' +
+        '<option value="auto">⚙️ Tự động</option>' +
+        '<option value="lite">🔋 Tiết kiệm</option>' +
+        '<option value="smooth">✨ Mượt tối đa</option>' +
+      '</select>' +
+      '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="' +
+        'position:absolute;right:10px;top:50%;transform:translateY(-50%);' +
+        'pointer-events:none;color:#475569;' +
+      '">' +
+        '<path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.5" ' +
+          'stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>';
+
+    pill.parentElement.appendChild(wrap);
+
+    const sel = wrap.querySelector("#mobile-perf-select");
     if (typeof perfState !== "undefined") sel.value = perfState.mode;
+         const paintSel = (v) => {
+      const map = { auto: "#2563EB", lite: "#D97706", smooth: "#0D9488" };
+      sel.style.borderColor = map[v] || "#CBD5E1";
+      sel.style.color = map[v] || "#0F172A";
+    };
+    paintSel(sel.value);
 
-    fab.addEventListener("click", () => {
-      pop.style.display = (pop.style.display === "none" || !pop.style.display) ? "block" : "none";
+    sel.addEventListener("focus", () => {
+      sel.style.borderColor = "#2563EB";
+      sel.style.boxShadow = "0 0 0 3px rgba(37,99,235,0.18)";
     });
-
+    sel.addEventListener("blur", () => {
+      sel.style.borderColor = "#CBD5E1";
+      sel.style.boxShadow = "0 1px 3px rgba(15,23,42,0.06)";
+    });
     sel.addEventListener("change", (e) => {
       applyPerfMode(e.target.value, false);
       if (perfSelect) perfSelect.value = e.target.value;
