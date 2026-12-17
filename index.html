@@ -10,12 +10,10 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- Confetti Canvas Overlay -->
+  
   <canvas id="confetti-canvas" aria-hidden="true"></canvas>
 
-  <!-- ======================================================================
-       CHANGELOG MODAL (Tự động hiển thị mỗi lần vào web, đọc từ changelog.js)
-       ====================================================================== -->
+  
   <div id="changelog-modal" class="changelog-modal hidden" role="dialog" aria-modal="true" aria-labelledby="cl-modal-title">
     <div class="cl-backdrop" id="cl-backdrop"></div>
     <div class="cl-dialog animate-pop">
@@ -37,9 +35,7 @@
     </div>
   </div>
 
-  <!-- ======================================================================
-       LOGIN / PROFILE GATE (Tự động chuẩn hóa Họ tên - Lớp - Trường & Lưu)
-       ====================================================================== -->
+
   <div id="auth-gate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="auth-title">
     <div class="auth-backdrop"></div>
     <div class="auth-card animate-pop">
@@ -120,11 +116,10 @@
     </div>
   </div>
 
-  <!-- ======================================================================
-       MAIN APPLICATION SHELL (Clear Sidebar + Quick Topbar + Workspace)
-       ====================================================================== -->
+
+  
   <div id="app-shell" class="app-shell hidden">
-    <!-- Mobile/Tablet Compact Topbar -->
+    
     <header class="mobile-topbar">
       <button class="hamburger-btn" id="open-sidebar-btn" aria-label="Mở menu đầy đủ">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
@@ -139,7 +134,7 @@
 
     <div class="sidebar-backdrop hidden" id="sidebar-backdrop"></div>
 
-    <!-- Left Navigation Sidebar (Clean & Spacious) -->
+
     <aside class="sidebar" id="sidebar" aria-label="Điều hướng chính">
       <div class="sidebar-top">
         <div class="brand" id="brand-home" role="button" tabindex="0">
@@ -152,7 +147,7 @@
         <button class="sidebar-close-btn" id="close-sidebar-btn" aria-label="Đóng menu">✕</button>
       </div>
 
-      <!-- Student Profile Card -->
+     
       <button class="profile-card-side" id="edit-profile-btn" title="Nhấn để chỉnh sửa họ tên, lớp, trường">
         <div class="avatar-circle" id="user-avatar">HS</div>
         <div class="profile-info">
@@ -162,7 +157,7 @@
         <span class="edit-tag">Sửa</span>
       </button>
 
-      <!-- Clear Progressive Navigation Menu -->
+    
       <nav class="side-nav" aria-label="Các cấp độ ôn tập">
         <div class="nav-group-label">Không gian chính</div>
         <button class="side-nav-item active" data-view="dashboard">
@@ -235,9 +230,9 @@
       </div>
     </aside>
 
-    <!-- Main Content Area -->
+   
     <main class="main-container">
-      <!-- Desktop / Tablet Quick Workspace Bar (Giúp nhìn rõ vị trí & chọn chế độ trong 1 chạm) -->
+      
       <header class="workspace-topbar" aria-label="Thanh công cụ nhanh">
         <div class="quick-level-pills" id="quick-level-pills">
           <button type="button" class="ql-pill active" data-view="dashboard">🏠 Tổng quan</button>
@@ -269,7 +264,7 @@
       </header>
 
       <div class="workspace-inner">
-        <!-- ==================== VIEW 0: DASHBOARD ==================== -->
+       
         <section id="view-dashboard" class="view-section active">
           <div class="hero-panel">
             <div class="hero-content">
@@ -379,7 +374,7 @@
           <div class="topics-grid" id="dashboard-topics"></div>
         </section>
 
-        <!-- ==================== VIEW: 3D ATOM EXPLORER (ALL 20 ELEMENTS) ==================== -->
+        
         <section id="view-atoms3d" class="view-section">
           <div class="view-title-bar">
             <div>
@@ -398,7 +393,7 @@
           </div>
 
           <div class="atom3d-workspace">
-            <!-- Left: 3D Interactive Viewport -->
+            
             <div class="atom3d-stage-card">
               <div class="atom3d-hud-top">
                 <div class="atom3d-title-wrap">
@@ -422,7 +417,7 @@
                 <div class="atom3d-drag-hint">Kéo chuột / vuốt ngón tay để xoay 360° mọi hướng · Lăn chuột để phóng to/thu nhỏ</div>
               </div>
 
-              <!-- Interactive Shell Breakdown Bar -->
+             
               <div class="atom-shells-bar" id="atom-shells-bar"></div>
 
               <div class="atom3d-sliders">
@@ -437,7 +432,7 @@
               </div>
             </div>
 
-            <!-- Right: Element Info & All 20 Elements Selector -->
+            
             <div class="atom3d-info-card">
               <div id="atom3d-details"></div>
 
@@ -461,7 +456,7 @@
           </div>
         </section>
 
-        <!-- ==================== VIEW 1: LEVEL 1 (CHEATSHEET -> THEORY -> FLASHCARDS) ==================== -->
+        
         <section id="view-level1" class="view-section">
           <div class="view-title-bar">
             <div>
@@ -485,12 +480,12 @@
             </button>
           </div>
 
-          <!-- Subtab 1A: Cheat-sheet -->
+        
           <div id="l1-cheatsheet" class="l1-panel active">
             <div class="cheatsheet-grid" id="cheatsheet-grid"></div>
           </div>
 
-          <!-- Subtab 1B: Structured Theory -->
+          
           <div id="l1-theory" class="l1-panel">
             <div class="filter-chips" id="theory-topic-filters" style="margin-bottom: 14px;">
               <button class="filter-chip active" data-topic="all">Tất cả (Bài 3–13)</button>
@@ -502,7 +497,7 @@
             <div class="theory-container" id="theory-container"></div>
           </div>
 
-          <!-- Subtab 1C: 3D Flashcards -->
+        
           <div id="l1-flashcards" class="l1-panel">
             <div class="filter-bar">
               <div class="filter-chips" id="fc-topic-filters">
@@ -564,7 +559,7 @@
           </div>
         </section>
 
-        <!-- ==================== VIEW 2: LEVEL 2 (ELEMENT HUNTER + FILL + MATCH + 60s SPRINT) ==================== -->
+        
         <section id="view-level2" class="view-section">
           <div class="view-title-bar">
             <div>
@@ -592,7 +587,7 @@
             </button>
           </div>
 
-          <!-- Mode 2A: 20 Element Memory Trainer -->
+          
           <div id="l2-elquiz" class="l2-panel active">
             <div class="elquiz-card">
               <div class="elquiz-head">
@@ -753,7 +748,7 @@
           <div class="mode-stepper" role="tablist" aria-label="Các chế độ Cấp 4">
             <button class="mode-step active" data-l4tab="essays">
               <span class="step-num">1</span>
-              <div><strong>16 Bài Tự luận (4 Dạng)</strong><span>Có đồ thị SVG &amp; chấm ý</span></div>
+              <div><strong>16 Bài Tự luận (4 Dạng) Tự làm và mở đáp án giải thích</strong><span>Có đồ thị SVG &amp; chấm ý</span></div>
             </button>
             <button class="mode-step" data-l4tab="labs">
               <span class="step-num">2</span>
